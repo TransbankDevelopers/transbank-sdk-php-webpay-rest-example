@@ -26,6 +26,7 @@ class VerifyCsrfToken extends Middleware
         "/webpayplus/mall/diferido/returnUrl",
         "/oneclick/responseUrl",
         "/oneclick/diferido/responseUrl",
+        "/oneclick/cencosud/responseUrl",
         "/patpass_comercio/returnUrl",
         "/patpass_comercio/voucherUrl",
         "/webpayplus/mall/diferido/returnUrl",

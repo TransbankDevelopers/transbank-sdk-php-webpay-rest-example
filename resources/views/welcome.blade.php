@@ -22,6 +22,7 @@
                 'description' => 'El cliente inscribe su tarjeta una vez y luego paga sin volver a ingresarla.',
                 'products' => [
                     ['Oneclick Mall', 'oneclick', 'oneclick_mall_credentials_present'],
+                    ['Oneclick Mall - Prueba Cencosud', 'oneclick/cencosud', 'oneclick_mall_cencosud_credentials_present'],
                     ['Oneclick Mall Diferido', 'oneclick/diferido', 'oneclick_mall_deferred_credentials_present'],
                     ['Oneclick Mall Estándar Marca', 'oneclick/standard_brand', 'oneclick_mall_standard_brand_credentials_present'],
                 ],

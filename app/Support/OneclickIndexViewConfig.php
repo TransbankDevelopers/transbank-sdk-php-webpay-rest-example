@@ -23,6 +23,22 @@ class OneclickIndexViewConfig
         ];
     }
 
+    public static function cencosud(): array
+    {
+        return [
+            'title' => 'Oneclick Mall - Prueba Cencosud',
+            'inscriptionUrl' => '/oneclick/cencosud/startInscription',
+            'authorizeUrl' => '/oneclick/cencosud/mall/authorizeTransaction',
+            'statusUrl' => '/oneclick/cencosud/mall/transactionStatus',
+            'refundUrl' => '/oneclick/cencosud/mall/refund',
+            'deleteUrl' => '/oneclick/cencosud/inscription',
+            'deleteMethod' => 'POST',
+            'childCommerceCodes' => self::isProduction()
+                ? self::codes([config('services.transbank.oneclick_mall_cencosud_child_cc')])
+                : ['597055555542'],
+        ];
+    }
+
     public static function deferred(): array
     {
         return [

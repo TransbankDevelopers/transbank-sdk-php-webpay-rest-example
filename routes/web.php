@@ -334,6 +334,24 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/oneclick/mall/refund', 'OneclickController@refund');
 
 
+    # Oneclick Mall - Prueba Cencosud
+
+    Route::prefix('/oneclick/cencosud')->group(function () {
+        Route::get('/', function () {
+            return view('oneclick/index', ['config' => \App\Support\OneclickIndexViewConfig::cencosud()]);
+        });
+        Route::get('/startInscription', 'OneclickCencosudController@showStartInscription');
+        Route::post('/startInscription', 'OneclickCencosudController@startInscription');
+        Route::delete('/inscription', 'OneclickCencosudController@deleteInscription');
+        Route::get('/inscription', 'OneclickCencosudController@deleteInscription');
+        Route::post('/inscription', 'OneclickCencosudController@deleteInscription');
+        Route::any('/responseUrl', 'OneclickCencosudController@finishInscription');
+        Route::get('/mall/authorizeTransaction', 'OneclickCencosudController@showAuthorizeMall');
+        Route::post('/mall/authorizeTransaction', 'OneclickCencosudController@authorizeMall');
+        Route::post('/mall/transactionStatus', 'OneclickCencosudController@transactionStatus');
+        Route::post('/mall/refund', 'OneclickCencosudController@refund');
+    });
+
     # Oneclick Mall diferido
     Route::get('/oneclick/diferido', function () {
         return view('oneclick/index', ['config' => \App\Support\OneclickIndexViewConfig::deferred()]);
