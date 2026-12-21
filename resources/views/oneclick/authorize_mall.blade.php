@@ -1,10 +1,10 @@
 @extends('layout')
 @section('content')
     <div class="operations-home">
-        <h1 class="operations-home__title">Autorizar pago Oneclick Mall</h1>
+        <h1 class="operations-home__title">Autorizar pago {{ $productTitle ?? 'Oneclick Mall' }}</h1>
         <p class="operations-home__intro">Completa los datos del usuario ya inscrito y de la nueva transacción.</p>
 
-        <form class="operations-home__form" method="post" action="{{ url('/oneclick/mall/authorizeTransaction') }}">
+        <form class="operations-home__form" method="post" action="{{ url(($basePath ?? '/oneclick') . '/mall/authorizeTransaction') }}">
             @csrf
             <section class="operations-home__section">
                 <h2 class="operations-home__section-title">Inscripción existente</h2>

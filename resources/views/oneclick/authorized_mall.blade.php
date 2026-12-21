@@ -10,7 +10,7 @@
 
 
 <h2>Estado de la transacción</h2>
-<form method="post" action="/oneclick/mall/transactionStatus" >
+<form method="post" action="{{ ($basePath ?? '/oneclick') . '/mall/transactionStatus' }}" >
     @csrf
     <label>Buy order: {{ $resp->getBuyOrder() }}</label>
     <input type="text" name="buy_order" value="{{  $resp->getBuyOrder() }}">
@@ -22,7 +22,7 @@
 
 <h2>Reembolso de la transacción</h2>
 @foreach ($resp->getDetails() as $detail)
-    <form method="post" action="/oneclick/mall/refund">
+    <form method="post" action="{{ ($basePath ?? '/oneclick') . '/mall/refund' }}">
         @csrf
         <label>Buy order padre</label>
         <input name="parent_buy_order" value="{{ $resp->getBuyOrder() }}" readonly>

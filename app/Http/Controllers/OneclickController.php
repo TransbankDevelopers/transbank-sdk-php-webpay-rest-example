@@ -10,6 +10,9 @@ use Transbank\Webpay\Oneclick;
 
 class OneclickController extends Controller
 {
+    protected $basePath = '/oneclick';
+
+    protected $productTitle = 'Oneclick Mall';
 
     public function __construct(){
         if (app()->environment('production')) {
@@ -17,6 +20,30 @@ class OneclickController extends Controller
         } else {
             Oneclick::configureForTesting();
         }
+    }
+
+    protected function childCommerceCode()
+    {
+        return config('services.transbank.oneclick_mall_child_cc');
+    }
+
+    protected function viewData(array $data)
+    {
+        return array_merge([
+            'basePath' => $this->basePath,
+            'productTitle' => $this->productTitle,
+            'childCommerceCode' => $this->childCommerceCode(),
+        ], $data);
+    }
+
+    public function showStartInscription()
+    {
+        return view('oneclick/start_inscription', $this->viewData([]));
+    }
+
+    public function showAuthorizeMall()
+    {
+        return view('oneclick/authorize_mall', $this->viewData([]));
     }
 
     public function startInscription(Request $request)
@@ -34,7 +61,7 @@ class OneclickController extends Controller
 
         $_SESSION["user_name"] = $userName;
         $_SESSION["email"] = $email;
-        return view('oneclick/inscription_successful', ['resp' => $resp, 'req' => $req]);
+        return view('oneclick/inscription_successful', $this->viewData(['resp' => $resp, 'req' => $req]));
     }
 
     public function finishInscription(Request $request)
@@ -45,7 +72,7 @@ class OneclickController extends Controller
 
         $resp = (new MallInscription)->finish($token);
         $userName = array_key_exists("user_name", $_SESSION) ? $_SESSION["user_name"] : '';
-        return view('oneclick/inscription_finished', ["resp" => $resp, "req" => $req, "username" => $userName]);
+        return view('oneclick/inscription_finished', $this->viewData(["resp" => $resp, "req" => $req, "username" => $userName]));
 
     }
 
@@ -72,7 +99,7 @@ class OneclickController extends Controller
 
         $resp = (new MallTransaction)->authorize($userName, $tbkUser, $parentBuyOrder, $details);
 
-        return view('oneclick/authorized_mall', ["req" => $req, "resp" => $resp]);
+        return view('oneclick/authorized_mall', $this->viewData(["req" => $req, "resp" => $resp]));
 
     }
 
@@ -83,7 +110,7 @@ class OneclickController extends Controller
 
         $resp = (new MallTransaction)->status($buyOrder);
 
-        return view('oneclick/mall_transaction_status', ["req" => $req, "resp" => $resp]);
+        return view('oneclick/mall_transaction_status', $this->viewData(["req" => $req, "resp" => $resp]));
     }
 
     public function refund(Request $request)
@@ -96,7 +123,7 @@ class OneclickController extends Controller
 
         $resp = (new MallTransaction)->refund($buyOrder, $childCommerceCode, $childBuyOrder, $amount);
 
-        return view('oneclick/mall_refund_transaction', ["req" => $req, "resp" => $resp]);
+        return view('oneclick/mall_refund_transaction', $this->viewData(["req" => $req, "resp" => $resp]));
     }
 
     public function deleteInscription(Request $request)
@@ -106,7 +133,7 @@ class OneclickController extends Controller
         $userName = $req["user_name"];
 
         $resp = (new MallInscription)->delete($tbkUser, $userName);
-        return view('oneclick/mall_inscription_deleted', ["req" => $req, "resp" => $resp]);
+        return view('oneclick/mall_inscription_deleted', $this->viewData(["req" => $req, "resp" => $resp]));
     }
 
 

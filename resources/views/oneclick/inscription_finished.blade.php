@@ -18,7 +18,7 @@
 
     <h2>Autorizar transacción</h2>
     <div class="operations-home">
-    <form class="operations-home__form" method="post" action="/oneclick/mall/authorizeTransaction">
+    <form class="operations-home__form" method="post" action="{{ ($basePath ?? '/oneclick') . '/mall/authorizeTransaction' }}">
         @csrf
 
         <label for="username">Nombre de usuario</label>
@@ -37,7 +37,7 @@
     </div>
 
     <h2>Eliminar inscripcion</h2>
-    <form method="delete" action="/oneclick/inscription">
+    <form method="delete" action="{{ ($basePath ?? '/oneclick') . '/inscription' }}">
 
         <label>Nombre de usuario</label>
         <input name="user_name" value="{{ $username}}"/>

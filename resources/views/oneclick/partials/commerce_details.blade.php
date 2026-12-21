@@ -6,7 +6,7 @@
             <legend>Comercio hijo 1</legend>
             <label for="detail-commerce-code-0">Código de comercio hijo</label>
             @if (app()->environment('production'))
-                <input id="detail-commerce-code-0" name="details[0][commerce_code]" type="text" value="{{ config('services.transbank.oneclick_mall_child_cc') }}" required>
+                <input id="detail-commerce-code-0" name="details[0][commerce_code]" type="text" value="{{ $childCommerceCode ?? config('services.transbank.oneclick_mall_child_cc') }}" required>
             @else
                 <select id="detail-commerce-code-0" name="details[0][commerce_code]" required>
                     <option value="597055555542">Comercio 1 - 597055555542</option>
